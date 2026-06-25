@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from database import (
+from registration.env.app.database import (
     create_tables,
     add_student,
     get_students,

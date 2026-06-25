@@ -24,7 +24,7 @@ def get_connection():
 def create_tables():
     with get_connection() as connection:
 
-        # Students table
+     
         connection.execute("""
         CREATE TABLE IF NOT EXISTS students(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,7 +36,7 @@ def create_tables():
         )
         """)
 
-        # Teachers table
+   
         connection.execute("""
         CREATE TABLE IF NOT EXISTS teachers(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,7 +48,6 @@ def create_tables():
         )
         """)
 
-        # Courses table
         connection.execute("""
         CREATE TABLE IF NOT EXISTS courses(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -61,9 +60,7 @@ def create_tables():
         """)
 
 
-# ==========================
-# STUDENT CRUD OPERATIONS
-# ==========================
+
 
 def add_student(name, age, email, country, id_number):
     with get_connection() as connection:
@@ -114,9 +111,7 @@ def delete_student(id_number):
         )
 
 
-# ==========================
-# TEACHER CRUD OPERATIONS
-# ==========================
+
 
 def add_teacher(name, age, email, department, salary):
     with get_connection() as connection:
@@ -168,9 +163,6 @@ def delete_teacher(teacher_id):
         )
 
 
-# ==========================
-# COURSE CRUD OPERATIONS
-# ==========================
 
 def add_course(course_name, course_code, credit_hours, semester, lecturer):
     with get_connection() as connection:
